@@ -1,21 +1,25 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../app/theme.dart';
+import '../models/garden_model.dart';
 
-/// Phase 1 preview of the Botanical Collection journal.
+/// Botanical Collection journal backed by plants.json and live player discoveries.
 class CollectionScreen extends StatelessWidget {
   const CollectionScreen({super.key});
 
-  static const _species = <(String, String, bool, Color)>[
-    ('Daisy', 'Common', true, Color(0xFFFFF3C4)),
-    ('Tulip', 'Common', true, GardenColors.softPink),
-    ('Sunflower', 'Uncommon', false, Color(0xFFF6D57A)),
-    ('Lavender', 'Rare', false, Color(0xFFD2C4E8)),
-    ('Strawberry', 'Rare', false, Color(0xFFF0A2A2)),
-  ];
+  Color _parseAccent(String hex) {
+    final clean = hex.replaceFirst('#', '');
+    final value = int.tryParse('FF$clean', radix: 16);
+    return value == null ? GardenColors.leafGreen : Color(value);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final garden = context.watch<GardenState>();
+    final species = garden.plantService.allPlants;
+    final discoveredIds = garden.discoveredPlantIds;
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
       physics: const BouncingScrollPhysics(),
@@ -26,7 +30,7 @@ class CollectionScreen extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Discover and harvest all five starter species in your botanical journal.',
+          'Discovered ${discoveredIds.length} of ${species.length} starter species.',
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 16),
@@ -39,9 +43,14 @@ class CollectionScreen extends StatelessWidget {
             crossAxisSpacing: 12,
             childAspectRatio: 0.95,
           ),
-          itemCount: _species.length,
+          itemCount: species.length,
           itemBuilder: (context, index) {
-            final (name, rarity, discovered, tint) = _species[index];
+            final plant = species[index];
+            final discovered = discoveredIds.contains(plant.id);
+            final tint = _parseAccent(plant.accentHex);
+            final rarityLabel = plant.rarity.name[0].toUpperCase() +
+                plant.rarity.name.substring(1);
+
             return Card(
               child: Padding(
                 padding: const EdgeInsets.all(14),
@@ -69,12 +78,12 @@ class CollectionScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      name,
+                      plant.name,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      discovered ? rarity : 'Undiscovered',
+                      discovered ? rarityLabel : 'Undiscovered',
                       style: Theme.of(context).textTheme.labelSmall,
                     ),
                   ],

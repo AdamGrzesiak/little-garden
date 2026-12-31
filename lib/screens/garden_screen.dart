@@ -92,6 +92,7 @@ class _GardenScreenState extends State<GardenScreen> {
                   physics: const BouncingScrollPhysics(),
                   child: InteractionPanel(
                     onPetPaczek: () => _game?.petPaczekFromUi(),
+                    onHarvested: () => _game?.celebrateHarvest(),
                   ),
                 ),
               ),

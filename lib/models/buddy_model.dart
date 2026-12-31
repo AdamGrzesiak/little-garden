@@ -12,18 +12,22 @@ enum BuddyMood {
 /// Tracks PACZEK's cozy, non-punitive companion parameters.
 class BuddyModel extends ChangeNotifier {
   BuddyModel({
-    this.energy = 85,
+    int energy = 85,
     int happiness = 90,
-    this.friendship = 20,
+    int friendship = 20,
     this._mood = BuddyMood.idle,
-  }) : _happiness = happiness.clamp(0, 100);
+  })  : _energy = energy.clamp(0, 100),
+        _happiness = happiness.clamp(0, 100),
+        _friendship = friendship.clamp(0, 100);
 
-  final int energy;
+  int _energy;
   int _happiness;
-  final int friendship;
+  int _friendship;
   BuddyMood _mood;
 
+  int get energy => _energy;
   int get happiness => _happiness;
+  int get friendship => _friendship;
   BuddyMood get mood => _mood;
 
   String get statusLine {
@@ -46,9 +50,25 @@ class BuddyModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void celebrate() {
+    _mood = BuddyMood.celebrate;
+    notifyListeners();
+  }
+
   void setIdle() {
     if (_mood == BuddyMood.idle) return;
     _mood = BuddyMood.idle;
+    notifyListeners();
+  }
+
+  void restore({
+    required int energy,
+    required int happiness,
+    required int friendship,
+  }) {
+    _energy = energy.clamp(0, 100);
+    _happiness = happiness.clamp(0, 100);
+    _friendship = friendship.clamp(0, 100);
     notifyListeners();
   }
 }

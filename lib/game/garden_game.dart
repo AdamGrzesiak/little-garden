@@ -59,10 +59,9 @@ class GardenGame extends FlameGame with TapCallbacks {
     await world.add(DecorationComponent());
 
     // 4. Six interactive isometric planting slots
-    final slots = gardenState.slots;
-    for (var i = 0; i < slots.length && i < _slotPositions.length; i++) {
+    for (var i = 0; i < _slotPositions.length; i++) {
       final slotComp = PlantSlotComponent(
-        slotModel: slots[i],
+        slotIndex: i,
         position: _slotPositions[i],
         priority: 10 + i,
         onSlotTapped: _handleSlotTapped,
@@ -78,19 +77,18 @@ class GardenGame extends FlameGame with TapCallbacks {
     );
     await world.add(_paczekComponent);
 
-    gardenState.addListener(_syncSelectionVisuals);
-    _syncSelectionVisuals();
+    gardenState.addListener(_syncVisuals);
+    _syncVisuals();
   }
 
   @override
   void onRemove() {
-    gardenState.removeListener(_syncSelectionVisuals);
+    gardenState.removeListener(_syncVisuals);
     super.onRemove();
   }
 
   @override
   void onTapUp(TapUpEvent event) {
-    // Tapping empty sky or grass clears the contextual selection
     if (!event.handled) {
       gardenState.clearSelection();
     }
@@ -111,12 +109,21 @@ class GardenGame extends FlameGame with TapCallbacks {
     gardenState.selectPaczek();
   }
 
-  void _syncSelectionVisuals() {
+  void celebrateHarvest() {
+    _paczekComponent.triggerHappyReaction();
+  }
+
+  void _syncVisuals() {
+    final slots = gardenState.slots;
     final selectedSlot = gardenState.selectedSlotIndex;
-    for (final slot in _slotComponents) {
-      slot.isSelected =
-          gardenState.selectionType == GardenSelectionType.slot &&
-              slot.slotModel.index == selectedSlot;
+    for (var i = 0; i < _slotComponents.length && i < slots.length; i++) {
+      final comp = _slotComponents[i];
+      comp.syncState(
+        slot: slots[i],
+        snapshot: gardenState.evaluateSlot(i),
+        selected: gardenState.selectionType == GardenSelectionType.slot &&
+            selectedSlot == i,
+      );
     }
     _paczekComponent.isSelected =
         gardenState.selectionType == GardenSelectionType.paczek;
