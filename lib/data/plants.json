@@ -1,0 +1,89 @@
+{
+  "plants": [
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "seedPrice": 15,
+      "growthDurationSeconds": 180,
+      "harvestReward": 35,
+      "xpReward": 15,
+      "rarity": "common",
+      "wateringBoostPercent": 25,
+      "accentColor": "#FFF8DC",
+      "stages": {
+        "seed": "procedural:daisy_seed",
+        "sprout": "procedural:daisy_sprout",
+        "growing": "procedural:daisy_growing",
+        "mature": "procedural:daisy_mature"
+      }
+    },
+    {
+      "id": "tulip",
+      "name": "Tulip",
+      "seedPrice": 30,
+      "growthDurationSeconds": 360,
+      "harvestReward": 70,
+      "xpReward": 25,
+      "rarity": "common",
+      "wateringBoostPercent": 25,
+      "accentColor": "#E9A9A7",
+      "stages": {
+        "seed": "procedural:tulip_seed",
+        "sprout": "procedural:tulip_sprout",
+        "growing": "procedural:tulip_growing",
+        "mature": "procedural:tulip_mature"
+      }
+    },
+    {
+      "id": "sunflower",
+      "name": "Sunflower",
+      "seedPrice": 55,
+      "growthDurationSeconds": 600,
+      "harvestReward": 130,
+      "xpReward": 40,
+      "rarity": "uncommon",
+      "wateringBoostPercent": 30,
+      "accentColor": "#F2C94C",
+      "stages": {
+        "seed": "procedural:sunflower_seed",
+        "sprout": "procedural:sunflower_sprout",
+        "growing": "procedural:sunflower_growing",
+        "mature": "procedural:sunflower_mature"
+      }
+    },
+    {
+      "id": "lavender",
+      "name": "Lavender",
+      "seedPrice": 85,
+      "growthDurationSeconds": 900,
+      "harvestReward": 200,
+      "xpReward": 60,
+      "rarity": "rare",
+      "wateringBoostPercent": 30,
+      "accentColor": "#B9A2D8",
+      "stages": {
+        "seed": "procedural:lavender_seed",
+        "sprout": "procedural:lavender_sprout",
+        "growing": "procedural:lavender_growing",
+        "mature": "procedural:lavender_mature"
+      }
+    },
+    {
+      "id": "strawberry",
+      "name": "Strawberry",
+      "seedPrice": 120,
+      "growthDurationSeconds": 1200,
+      "harvestReward": 290,
+      "xpReward": 85,
+      "rarity": "rare",
+      "wateringBoostPercent": 35,
+      "accentColor": "#E26D6D",
+      "stages": {
+        "seed": "procedural:strawberry_seed",
+        "sprout": "procedural:strawberry_sprout",
+        "growing": "procedural:strawberry_growing",
+        "mature": "procedural:strawberry_mature"
+      }
+    }
+  ]
+}

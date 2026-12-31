@@ -1,0 +1,14 @@
+{
+  "levels": [
+    { "level": 1, "xpRequired": 0, "title": "Seedling Keeper" },
+    { "level": 2, "xpRequired": 100, "title": "Sprout Friend" },
+    { "level": 3, "xpRequired": 240, "title": "Dew Collector" },
+    { "level": 4, "xpRequired": 420, "title": "Petal Tender" },
+    { "level": 5, "xpRequired": 650, "title": "Sunbeam Gardener" },
+    { "level": 6, "xpRequired": 940, "title": "Meadow Dreamer" },
+    { "level": 7, "xpRequired": 1300, "title": "Blossom Artisan" },
+    { "level": 8, "xpRequired": 1750, "title": "Botanical Guide" },
+    { "level": 9, "xpRequired": 2300, "title": "Cottage Botanist" },
+    { "level": 10, "xpRequired": 3000, "title": "Master of Little Garden" }
+  ]
+}

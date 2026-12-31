@@ -1,0 +1,22 @@
+{
+  "decorations": [
+    {
+      "id": "stone_lantern",
+      "name": "Garden Lantern",
+      "price": 120,
+      "description": "A warm stone lantern for twilight glows."
+    },
+    {
+      "id": "birdbath",
+      "name": "Pastel Birdbath",
+      "price": 180,
+      "description": "Invites tiny songbirds to rest near your flowers."
+    },
+    {
+      "id": "wooden_bench",
+      "name": "Cozy Bench",
+      "price": 240,
+      "description": "A sunlit wooden bench beside the stone path."
+    }
+  ]
+}

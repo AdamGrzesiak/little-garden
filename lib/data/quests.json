@@ -1,0 +1,28 @@
+{
+  "dailyQuests": [
+    {
+      "id": "visit_garden",
+      "title": "Morning Stroll",
+      "description": "Visit your little garden today.",
+      "targetCount": 1,
+      "coinReward": 25,
+      "xpReward": 15
+    },
+    {
+      "id": "pet_paczek",
+      "title": "Cozy Hello",
+      "description": "Pet Paczek to brighten their day.",
+      "targetCount": 1,
+      "coinReward": 30,
+      "xpReward": 20
+    },
+    {
+      "id": "water_plants",
+      "title": "Gentle Rain",
+      "description": "Water 2 plants in your garden.",
+      "targetCount": 2,
+      "coinReward": 45,
+      "xpReward": 30
+    }
+  ]
+}
